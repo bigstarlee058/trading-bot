@@ -7,5 +7,6 @@ export FLASK_APP=webapp
 export FLASK_ENV=development
 export PYTHONPATH=.
 py=`which python`
+if [ -z "$py" ]; then py=`which python3`; fi
 "$py" -m flask run -p 6008 2>&1 |tee -a $logfile
 
